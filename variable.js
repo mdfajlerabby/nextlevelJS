@@ -1,1 +1,0 @@
-console.log("Variabl js sikhbo");

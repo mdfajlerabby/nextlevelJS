@@ -11,3 +11,5 @@ git push -u origin main
 git remote add origin https://github.com/mdfajlerabby/nextlevelJS.git
 git branch -M main
 git push -u origin main
+
+If you declare a variable with let, you can reassign the value, but if you declare a variable with const, you cannot reassign the value.
