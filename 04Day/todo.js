@@ -17,11 +17,22 @@ let taskList = document.getElementById("taskList");
 // });
 
 addBtn.addEventListener("click", () => {
-    console.log(taskInput.value);
+    let li = document.createElement("li");
+    li.textContent = taskInput.value;
+    taskList.appendChild(li);
 });
 
 taskInput.addEventListener("keydown", (event) => {
     if (event.key === "Enter") {
-        console.log("Enter Passed ", taskInput.value);
+        let li = document.createElement("li");
+        li.textContent = taskInput.value;
+        taskList.appendChild(li);
     }
 })
+
+
+// create element
+
+// let li = document.createElement("li");
+// li.innerText = "Learn JS";
+// console.log(li);
