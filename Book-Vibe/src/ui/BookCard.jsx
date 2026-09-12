@@ -1,10 +1,11 @@
 import React from 'react';
 import { FaRegStar } from "react-icons/fa";
+import { Link } from 'react-router';
 
 
 const BookCard = ({books}) => {
     return (
-            <div className="card bg-base-100 shadow-sm">
+            <Link to={`/bookDetails/${books.bookId}`} className="card bg-base-100 shadow-sm">
                         <figure className='p-5'>
                             <img
                             src={books.image}
@@ -26,7 +27,7 @@ const BookCard = ({books}) => {
                         books.rating}<FaRegStar /></div>
                             </div>
                         </div>
-        </div>
+        </Link>
     );
 };
 
