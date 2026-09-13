@@ -1,6 +1,7 @@
-import React from 'react';
-import {use} from 'react';
+import React, { useContext, useState } from 'react';
+import { use } from 'react';
 import { useLoaderData, useParams } from 'react-router';
+import { BookContext } from './../../context/BookContext';
 
 
 // const bookPromise = fetch('/booksData.json').then((res) => res.json());
@@ -9,19 +10,30 @@ const BookDetails = () => {
     const {bookId:bookParamsId} = useParams();
 
 
-    // const books = use(bookPromise);
+    // const books = use(bookPromise)
     const books = useLoaderData();
 
     const expectedBook = books.find((book) => book.bookId == bookParamsId)
-    console.log(expectedBook,"expectedBook");
+    // console.log(expectedBook,"expectedBook");
 
     const {bookId,bookName,author,image,review,totalPages,rating,category,tags,publisher,yearOfPublishing} = expectedBook;
+
+    // Mark As Read Button Function
+
+
+
+
+
+    const {handelMarkAsRead,handelWishList} = useContext(BookContext);
+    // console.log(handelMarkAsRead,storedBook,"bookContext");
+    
+
     return (
-        <div className="grid grid-cols-2 card lg:card-side bg-base-100  container mx-auto my-5">
-            <figure className='p-20 bg-gray-50 rounded-xl'>
+        <div className="grid grid-cols-2 bg-base-100 shadow-sm  container mx-auto my-5">
+            <figure className='w-full flex items-center justify-center bg-gray-50 rounded-xl'>
                 <img
                 src={image}
-                className='h-[400px],'
+                className='h-[400px]'
                 alt="Album" />
             </figure>
             <div className="card-body space-y-3">
@@ -48,8 +60,8 @@ const BookDetails = () => {
                         <span>Rating :</span><span className='font-bold'>{rating}</span>
                     </div>
                     <div className='flex items-center gap-2'>
-                        <button className='btn btn-outline'>Read</button>
-                        <button className='btn btn-accent'>Wishlist</button>
+                        <button className='btn btn-outline ' onClick={()=>handelMarkAsRead(expectedBook)}>Mark as Read</button>
+                        <button className='btn btn-accent' onClick={()=>handelWishList(expectedBook)}>Add to Wishlist</button>
                     </div>
                 </div>
             </div>
