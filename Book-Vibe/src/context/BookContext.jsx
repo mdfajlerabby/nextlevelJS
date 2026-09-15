@@ -7,16 +7,17 @@ const BookProvider = ({children}) => {
 
     //------
 
-    const [storedBook,setStoredBook] = useState([]);
+    const [readList,setReadList] = useState([]);
     const [wishList,setWishList] = useState([]);
 
     const handelMarkAsRead = (currentBook) => {
         // console.log(currentBook,"book")
-        const isExistingBook = storedBook.find(book => book.bookId === currentBook.bookId)
+        setWishList(wishList.filter(book => book.bookId !== currentBook.bookId))
+        const isExistingBook = readList.find(book => book.bookId === currentBook.bookId)
         if(isExistingBook){
             toast.error("The book is already exist")
         }else{
-            setStoredBook([...storedBook,currentBook])
+            setReadList([...readList,currentBook])
             toast.success(`${currentBook.bookName} is added to Read list`)
         }
         // console.log(currentBook,storedBook,"book")
@@ -24,7 +25,7 @@ const BookProvider = ({children}) => {
     const handelWishList = (currentBook) => {
         // console.log(currentBook,"book")
 
-         const isExistInReadList = storedBook.find((book)=>book.bookId ===currentBook.bookId);
+         const isExistInReadList = readList.find((book)=>book.bookId ===currentBook.bookId);
 
          if(isExistInReadList){
             toast.error("The book is arealy in Read List");
@@ -45,8 +46,8 @@ const BookProvider = ({children}) => {
     //-------
     
     const data={
-        storedBook,
-        setStoredBook,
+        readList,
+        setReadList,
         handelMarkAsRead,
         wishList,
         setWishList,
