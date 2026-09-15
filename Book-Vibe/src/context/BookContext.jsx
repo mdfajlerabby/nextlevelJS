@@ -1,5 +1,6 @@
-import React, { Children, createContext, useContext, useState } from 'react';
+import { createContext, useEffect, useState } from 'react';
 import { toast } from 'react-toastify';
+import { getLocalData, saveLocalData } from '../utils/localDB';
 
 export const BookContext = createContext();
 
@@ -7,8 +8,16 @@ const BookProvider = ({children}) => {
 
     //------
 
-    const [readList,setReadList] = useState([]);
-    const [wishList,setWishList] = useState([]);
+    const [readList,setReadList] = useState(() => getLocalData('readList'));
+    const [wishList,setWishList] = useState(() => getLocalData('wishList'));
+
+    useEffect(() => {
+        saveLocalData('readList', readList);
+    }, [readList]);
+
+    useEffect(() => {
+        saveLocalData('wishList', wishList);
+    }, [wishList]);
 
     const handelMarkAsRead = (currentBook) => {
         // console.log(currentBook,"book")

@@ -1,10 +1,12 @@
-import React, { useContext } from 'react';
+import { useContext } from 'react';
 import { BookContext } from '../../context/BookContext';
 import BookCard from '../../ui/BookCard';
 
-const ListedWishList = () => {
-    const {storedBook,wishList} = useContext(BookContext);
-    console.log(storedBook,wishList,"bookContext");
+const ListedWishList = ({ sortingType }) => {
+    const {wishList} = useContext(BookContext);
+    const sortedBooks = sortingType
+        ? [...wishList].sort((firstBook, secondBook) => secondBook[sortingType] - firstBook[sortingType])
+        : wishList;
 
     if(wishList.length === 0){
         return <div className='h-[50vh] bg-gray-100 flex items-center justify-center'>
@@ -14,8 +16,8 @@ const ListedWishList = () => {
     return (
         <div>
             <div className='grid grid-cols-1 md:grid-cols-3 gap-4'>
-                {wishList.map((book,ind)=>(
-                    <BookCard key={ind} books={book}/>
+                {sortedBooks.map((book)=>(
+                    <BookCard key={book.bookId} books={book}/>
                 ))}
             </div>
         </div>
